@@ -261,8 +261,71 @@ with tab2:
                     format="%.1f%%",
                 ),
                 "LinkedIn Search": st.column_config.LinkColumn(
-                    "LinkedIn Jobs",
-                    display_text="Open on LinkedIn",
+                    # --- LinkedIn UX & Custom Styling ---
+st.markdown("""
+<style>
+    /* LinkedIn Feed Canvas & Cards */
+    .stApp {
+        background-color: #F4F2EE;
+    }
+    div[data-testid="stMetric"] {
+        background-color: #FFFFFF;
+        border: 1px solid #E0DFDC;
+        border-top: 4px solid #0A66C2;
+        border-radius: 10px;
+        padding: 16px 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    /* Sidebar Card Look */
+    section[data-testid="stSidebar"] {
+        background-color: #FFFFFF;
+        border-right: 1px solid #E0DFDC;
+    }
+    /* Primary LinkedIn Blue Button */
+    div.stButton > button {
+        background-color: #0A66C2;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 24px;
+        font-weight: 600;
+        padding: 0.55rem 1.2rem;
+        width: 100%;
+        transition: background-color 0.2s ease;
+    }
+    div.stButton > button:hover {
+        background-color: #004182;
+        color: #FFFFFF;
+    }
+    /* LinkedIn Banner Header */
+    .linkedin-banner {
+        background: linear-gradient(135deg, #0A66C2 0%, #004182 100%);
+        color: white;
+        padding: 22px 26px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 12px rgba(10, 102, 194, 0.18);
+    }
+    .linkedin-badge {
+        display: inline-block;
+        background-color: #FFFFFF;
+        color: #0A66C2;
+        font-weight: 800;
+        font-size: 1.1rem;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-right: 10px;
+        vertical-align: middle;
+    }
+</style>
+<div class="linkedin-banner">
+    <h2 style="margin:0; color:white; font-size:1.75rem;">
+        <span class="linkedin-badge">in</span>Autonomous LinkedIn Job Application Agent
+    </h2>
+    <p style="margin:6px 0 0 0; color:#E8F3FF; font-size:0.95rem;">
+        AI-Powered Resume Matching • Dynamic Tailoring • Rate-Limited Execution • SQLite Tracking
+    </p>
+</div>
+""", unsafe_allow_html=True)
                 ),
             },
         )
